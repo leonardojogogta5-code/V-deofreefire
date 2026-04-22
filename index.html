@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FF Clips Pro</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: black;
+  color: white;
+}
+
+/* CAPA */
+#capa {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(45deg, #ff0000, #ff9900, #00ffcc, #0066ff);
+  background-size: 300% 300%;
+  animation: anim 6s infinite;
+}
+
+@keyframes anim {
+  0% { background-position: 0% }
+  50% { background-position: 100% }
+  100% { background-position: 0% }
+}
+
+#capa h1 {
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+#capa button {
+  padding: 15px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  margin: 10px;
+  background: black;
+  color: white;
+}
+
+/* FEED */
+#app {
+  display: none;
+}
+
+.feed {
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+}
+
+.video-card {
+  height: 100vh;
+  position: relative;
+  scroll-snap-align: start;
+}
+
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.overlay {
+  position: absolute;
+  bottom: 20px;
+  left: 15px;
+}
+
+.actions {
+  position: absolute;
+  right: 10px;
+  bottom: 80px;
+  text-align: center;
+}
+
+button.icon {
+  background: rgba(0,0,0,0.5);
+  border: none;
+  color: white;
+  padding: 10px;
+  margin: 5px;
+  border-radius: 50%;
+  font-size: 18px;
+}
+
+/* BOTÃO POSTAR */
+#uploadBtn {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: #22c55e;
+  padding: 12px;
+  border-radius: 50%;
+  font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- CAPA -->
+<div id="capa">
+  <h1>🔥 FF CLIPS PRO 🔥</h1>
+  <button onclick="entrar()">▶️ Assistir Vídeos</button>
+  <button onclick="abrirUpload()">📤 Postar Vídeo</button>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="feed" id="feed"></div>
+  <input type="file" id="fileInput" accept="video/*" style="display:none">
+  <button id="uploadBtn" onclick="abrirUpload()">＋</button>
+</div>
+
+<script>
+const feed = document.getElementById("feed");
+
+let videos = [
+  {
+    src: "https://www.w3schools.com/html/mov_bbb.mp4",
+    user: "@leozinho_ff",
+    desc: "Headshot insano 🔥"
+  }
+];
+
+function entrar() {
+  document.getElementById("capa").style.display = "none";
+  document.getElementById("app").style.display = "block";
+  renderVideos();
+}
+
+function renderVideos() {
+  feed.innerHTML = "";
+  videos.forEach((v, index) => {
+    const div = document.createElement("div");
+    div.className = "video-card";
+
+    div.innerHTML = `
+      <video src="${v.src}" autoplay loop muted controls></video>
+
+      <div class="overlay">
+        <h3>${v.user}</h3>
+        <p>${v.desc}</p>
+      </div>
+
+      <div class="actions">
+        <button class="icon" onclick="like()">❤️</button><br>
+        <button class="icon" onclick="comentar()">💬</button><br>
+        <button class="icon" onclick="compartilhar()">📤</button>
+      </div>
+    `;
+
+    feed.appendChild(div);
+  });
+}
+
+function like() {
+  alert("Curtido 🔥");
+}
+
+function comentar() {
+  let c = prompt("Comentário:");
+  if(c) alert("Comentado!");
+}
+
+function compartilhar() {
+  alert("Compartilhado 🚀");
+}
+
+/* UPLOAD REAL */
+function abrirUpload() {
+  document.getElementById("fileInput").click();
+}
+
+document.getElementById("fileInput").addEventListener("change", function(e) {
+  const file = e.target.files[0];
+  if(file) {
+    const url = URL.createObjectURL(file);
+
+    videos.unshift({
+      src: url,
+      user: "@você",
+      desc: "Novo vídeo 🔥"
+    });
+
+    alert("Vídeo postado!");
+    renderVideos();
+  }
+});
+</script>
+
+</body>
+</html>
